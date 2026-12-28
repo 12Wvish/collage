@@ -1,0 +1,31 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+.env
+
+# Large model/output files — don't commit these
+*.mp4
+*.wav
+*.mp3
+*.avi
+*.mov
+output/
+*/_tmp/
+*/_audio/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

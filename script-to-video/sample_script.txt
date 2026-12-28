@@ -1,0 +1,9 @@
+# Sample script — one line per scene
+# Lines starting with # are ignored
+# Each line = one scene image + one audio clip
+
+भगवान की मर्जी के बिना पत्ता नहीं हिलता।
+लेकिन पापों का जिम्मेदार कौन है?
+सदन कसाई की अद्भुत कथा सुनिए।
+जब भगवान स्वयं सामने आए, तब सच्चाई सामने आई।
+यही है सच्चे समर्पण का अर्थ।
