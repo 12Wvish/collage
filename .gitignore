@@ -29,3 +29,7 @@ desktop.ini
 
 # Logs
 *.log
+
+# GitHub token — never commit this
+.github_token
+auto_commit.log
