@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}LuxeStay — Hotel Room Booking System{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}"/>
+{% endblock %}
+
+{% block body %}
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🏨</span>
+    <span class="brand-name">LuxeStay</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-outline" onclick="openModal('login-modal')">Login</button>
+    <button class="btn btn-primary" onclick="openModal('register-modal')">Sign Up</button>
+  </div>
+  <button class="hamburger" id="hamburger">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">Premium Hotel Booking</span>
+    <h1 class="hero-title">Your Perfect Stay<br/><span class="accent">Awaits You</span></h1>
+    <p class="hero-sub">Discover, book, and manage hotel rooms with ease. Whether you're a traveler, hotel owner, or administrator — we've got you covered.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-lg" onclick="openModal('register-modal')">Book Now</button>
+      <button class="btn btn-outline btn-lg" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Learn More</button>
+    </div>
+
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow">&#8595;</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Why LuxeStay?</span>
+      <h2>Everything You Need</h2>
+      <p>A complete hotel management platform for all three roles.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">👤</div>
+        <h3>For Customers</h3>
+        <ul>
+          <li>Browse &amp; search hotels by name or city</li>
+          <li>Check real-time room availability</li>
+          <li>Instant room booking</li>
+          <li>View &amp; cancel bookings</li>
+          <li>Manage your profile</li>
+        </ul>
+        <button class="btn btn-primary mt-auto" onclick="openLoginModal('customer')">Customer Login</button>
+      </div>
+      <div class="feature-card featured">
+        <div class="feature-badge-top">Most Popular</div>
+        <div class="feature-icon">🏨</div>
+        <h3>For Hotel Owners</h3>
+        <ul>
+          <li>Register &amp; manage your hotel</li>
+          <li>Add, update &amp; remove rooms</li>
+          <li>View all incoming bookings</li>
+          <li>Update booking status</li>
+          <li>Revenue reports &amp; monthly breakdown</li>
+        </ul>
+        <button class="btn btn-white mt-auto" onclick="openLoginModal('owner')">Owner Login</button>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>For Admins</h3>
+        <ul>
+          <li>View all customers, owners &amp; hotels</li>
+          <li>Delete accounts &amp; hotels</li>
+          <li>System-wide reports &amp; analytics</li>
+          <li>Search across all records</li>
+          <li>Monitor hotel-wise revenue</li>
+        </ul>
+        <button class="btn btn-primary mt-auto" onclick="openLoginModal('admin')">Admin Login</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HOW IT WORKS -->
+<section class="howto-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Simple Process</span>
+      <h2>How It Works</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-icon">📝</div>
+        <h4>Register</h4>
+        <p>Create a free customer or owner account.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-icon">🔍</div>
+        <h4>Discover</h4>
+        <p>Search hotels and check available rooms by date.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-icon">📅</div>
+        <h4>Book</h4>
+        <p>Pick dates, choose a room, confirm your booking instantly.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <div class="step-icon">✅</div>
+        <h4>Stay</h4>
+        <p>Check in and manage everything from your dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <span class="section-badge">Get In Touch</span>
+      <h2>Have Questions?</h2>
+      <p>Reach out to our support team. We're here 24/7 to help you with bookings, hotel registration, or any technical issue.</p>
+      <div class="contact-items">
+        <div class="contact-item"><span>📧</span><span>support@luxestay.in</span></div>
+        <div class="contact-item"><span>📞</span><span>+91 98765 43210</span></div>
+        <div class="contact-item"><span>📍</span><span>Mumbai, Maharashtra, India</span></div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleContact(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name" required/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Your message…" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-name">🏨 LuxeStay</span>
+      <p>Hotel Room Booking Management System powered by Python + Flask + MySQL.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-links">
+      <h5>Portals</h5>
+      <a href="#" onclick="openLoginModal('customer')">Customer Login</a>
+      <a href="#" onclick="openLoginModal('owner')">Owner Login</a>
+      <a href="#" onclick="openLoginModal('admin')">Admin Login</a>
+    </div>
+    <div class="footer-links">
+      <h5>Tech Stack</h5>
+      <a href="#">Python 3 + Flask</a>
+      <a href="#">MySQL</a>
+      <a href="#">HTML5 / CSS3 / JS</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 LuxeStay — Hotel Room Booking Management System.</p>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
+    <div class="modal-header">
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+    </div>
+    <div class="role-tabs">
+      <button class="role-tab active" data-role="customer" onclick="switchTab(this,'login-role')">Customer</button>
+      <button class="role-tab" data-role="owner" onclick="switchTab(this,'login-role')">Hotel Owner</button>
+      <button class="role-tab" data-role="admin" onclick="switchTab(this,'login-role')">Admin</button>
+    </div>
+    <form class="modal-form" onsubmit="handleLogin(event)">
+      <input type="hidden" id="login-role" value="customer"/>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-eye">
+          <input type="password" id="login-password" placeholder="Enter password" required/>
+          <button type="button" class="eye-btn" onclick="togglePwd('login-password',this)">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100" id="login-btn">Login</button>
+      <p class="modal-switch">Don't have an account? <a href="#" onclick="switchModal('login-modal','register-modal')">Register here</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="register-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('register-modal')">✕</button>
+    <div class="modal-header">
+      <h2>Create Account</h2>
+      <p>Join LuxeStay today</p>
+    </div>
+    <div class="role-tabs">
+      <button class="role-tab active" data-role="customer" onclick="switchTab(this,'reg-role')">Customer</button>
+      <button class="role-tab" data-role="owner" onclick="switchTab(this,'reg-role')">Hotel Owner</button>
+    </div>
+    <form class="modal-form" onsubmit="handleRegister(event)">
+      <input type="hidden" id="reg-role" value="customer"/>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your full name" required/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Phone (10 digits)</label>
+        <input type="tel" id="reg-phone" placeholder="9876543210" pattern="[0-9]{10}" required/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-eye">
+          <input type="password" id="reg-password" placeholder="Min 6 characters" required/>
+          <button type="button" class="eye-btn" onclick="togglePwd('reg-password',this)">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="reg-confirm" placeholder="Confirm password" required/>
+      </div>
+      <button type="submit" class="btn btn-primary w-100" id="reg-btn">Create Account</button>
+      <p class="modal-switch">Already have an account? <a href="#" onclick="switchModal('register-modal','login-modal')">Login here</a></p>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

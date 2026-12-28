@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — LuxeStay{% endblock %}
+
+{% block body %}
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<div class="dashboard-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand"><span class="brand-icon">🏨</span><span class="brand-name">LuxeStay</span></div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar" style="background:#e74c3c;color:#fff">?</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Loading…</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <div class="sidebar-nav-item active" onclick="showSection('overview',this)"><span class="nav-icon">🏠</span> Dashboard</div>
+      <div class="nav-section-title">Records</div>
+      <div class="sidebar-nav-item" onclick="showSection('customers',this)"><span class="nav-icon">👥</span> Customers</div>
+      <div class="sidebar-nav-item" onclick="showSection('owners',this)"><span class="nav-icon">🏨</span> Hotel Owners</div>
+      <div class="sidebar-nav-item" onclick="showSection('hotels',this)"><span class="nav-icon">🏢</span> Hotels</div>
+      <div class="sidebar-nav-item" onclick="showSection('rooms',this)"><span class="nav-icon">🛏</span> Rooms</div>
+      <div class="sidebar-nav-item" onclick="showSection('bookings',this)"><span class="nav-icon">📋</span> Bookings</div>
+      <div class="nav-section-title">Management</div>
+      <div class="sidebar-nav-item" onclick="showSection('delete-customer',this)"><span class="nav-icon">🗑</span> Delete Customer</div>
+      <div class="sidebar-nav-item" onclick="showSection('delete-owner',this)"><span class="nav-icon">🗑</span> Delete Owner</div>
+      <div class="sidebar-nav-item" onclick="showSection('delete-hotel',this)"><span class="nav-icon">🗑</span> Delete Hotel</div>
+
+      <div class="nav-section-title">Reports</div>
+      <div class="sidebar-nav-item" onclick="showSection('reports',this)"><span class="nav-icon">📊</span> System Reports</div>
+      <div class="nav-section-title">Account</div>
+      <div class="sidebar-nav-item" onclick="showSection('change-password',this)"><span class="nav-icon">🔒</span> Change Password</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-logout" onclick="doLogout()"><span>🚪</span> Logout</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="top-bar">
+      <button class="topbar-menu-btn" onclick="toggleSidebar()">☰</button>
+      <span class="top-bar-title" id="page-title">Admin Dashboard</span>
+      <div class="top-bar-right">
+        <span style="font-size:.85rem;color:var(--text-light)" id="topbar-name"></span>
+        <div class="user-avatar" id="topbar-avatar" style="width:36px;height:36px;font-size:.9rem;background:#e74c3c;color:#fff">?</div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- OVERVIEW -->
+      <div class="dashboard-section active" id="section-overview">
+        <div class="stat-cards" id="overview-stats"></div>
+        <div class="grid-2">
+          <div class="panel"><h3 class="panel-title">Recent Bookings</h3><div id="recent-bookings"></div></div>
+          <div class="panel">
+            <h3 class="panel-title">Quick Actions</h3>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+              <button class="btn btn-primary"      onclick="showSection('reports',null)">📊 System Reports</button>
+
+              <button class="btn btn-outline-dark" onclick="showSection('customers',null)">👥 View Customers</button>
+              <button class="btn btn-outline-dark" onclick="showSection('hotels',null)">🏢 View Hotels</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS -->
+      <div class="dashboard-section" id="section-customers">
+        <div class="table-wrap">
+          <div class="table-header"><h3>All Customers</h3>
+            <div class="table-search"><span>🔍</span><input type="text" placeholder="Filter…" oninput="filterTable('customers-table',this.value)"/></div>
+          </div>
+          <div style="overflow-x:auto">
+          <table id="customers-table">
+            <thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Registered</th></tr></thead>
+            <tbody id="customers-tbody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- OWNERS -->
+      <div class="dashboard-section" id="section-owners">
+        <div class="table-wrap">
+          <div class="table-header"><h3>Hotel Owners</h3>
+            <div class="table-search"><span>🔍</span><input type="text" placeholder="Filter…" oninput="filterTable('owners-table',this.value)"/></div>
+          </div>
+          <div style="overflow-x:auto">
+          <table id="owners-table">
+            <thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Phone</th><th>Registered</th></tr></thead>
+            <tbody id="owners-tbody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOTELS -->
+      <div class="dashboard-section" id="section-hotels">
+        <div class="table-wrap">
+          <div class="table-header"><h3>All Hotels</h3>
+            <div class="table-search"><span>🔍</span><input type="text" placeholder="Filter…" oninput="filterTable('hotels-table',this.value)"/></div>
+          </div>
+          <div style="overflow-x:auto">
+          <table id="hotels-table">
+            <thead><tr><th>ID</th><th>Hotel Name</th><th>City</th><th>State</th><th>Contact</th><th>Owner</th></tr></thead>
+            <tbody id="hotels-tbody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOMS -->
+      <div class="dashboard-section" id="section-rooms">
+        <div class="table-wrap">
+          <div class="table-header"><h3>All Rooms</h3>
+            <div class="table-search"><span>🔍</span><input type="text" placeholder="Filter…" oninput="filterTable('rooms-table',this.value)"/></div>
+          </div>
+          <div style="overflow-x:auto">
+          <table id="rooms-table">
+            <thead><tr><th>Room ID</th><th>Hotel</th><th>Room No.</th><th>Type</th><th>Price/Night</th><th>Capacity</th></tr></thead>
+            <tbody id="rooms-tbody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKINGS -->
+      <div class="dashboard-section" id="section-bookings">
+        <div class="table-wrap">
+          <div class="table-header"><h3>All Bookings</h3>
+            <div class="table-search"><span>🔍</span><input type="text" placeholder="Filter…" oninput="filterTable('bookings-table',this.value)"/></div>
+          </div>
+          <div style="overflow-x:auto">
+          <table id="bookings-table">
+            <thead><tr><th>ID</th><th>Customer</th><th>Hotel</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Amount</th><th>Status</th><th>Booked On</th></tr></thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DELETE CUSTOMER -->
+      <div class="dashboard-section" id="section-delete-customer">
+        <div class="panel"><h3 class="panel-title">Delete Customer</h3>
+          <p style="color:var(--text-light);font-size:.9rem;margin-bottom:20px">Deleting a customer also removes all their bookings (cascade).</p>
+          <div id="delete-customers-list"></div>
+        </div>
+      </div>
+
+      <!-- DELETE OWNER -->
+      <div class="dashboard-section" id="section-delete-owner">
+        <div class="panel"><h3 class="panel-title">Delete Hotel Owner</h3>
+          <p style="color:var(--text-light);font-size:.9rem;margin-bottom:20px">Deleting an owner also removes their hotel and all rooms (cascade).</p>
+          <div id="delete-owners-list"></div>
+        </div>
+      </div>
+
+      <!-- DELETE HOTEL -->
+      <div class="dashboard-section" id="section-delete-hotel">
+        <div class="panel"><h3 class="panel-title">Delete Hotel</h3>
+          <p style="color:var(--text-light);font-size:.9rem;margin-bottom:20px">Deleting a hotel removes all its rooms. Active bookings will be warned.</p>
+          <div id="delete-hotels-list"></div>
+        </div>
+      </div>
+
+
+
+      <!-- REPORTS -->
+      <div class="dashboard-section" id="section-reports">
+        <div class="stat-cards" id="report-stats"></div>
+        <div class="panel"><h3 class="panel-title">Hotel-wise Revenue</h3><div id="hotel-revenue-table"></div></div>
+        <div class="panel"><h3 class="panel-title">Monthly Booking Report</h3><div id="monthly-report-table"></div></div>
+        <div class="panel"><h3 class="panel-title">Customer-wise Spending</h3><div id="customer-report-table"></div></div>
+        <div class="panel"><h3 class="panel-title">Booking Status Distribution</h3><div id="status-chart" style="display:flex;gap:16px;flex-wrap:wrap;padding:12px 0"></div></div>
+      </div>
+
+      <!-- CHANGE PASSWORD -->
+      <div class="dashboard-section" id="section-change-password">
+        <div class="panel" style="max-width:520px">
+          <h3 class="panel-title">Change Password</h3>
+          <form onsubmit="changePassword(event)">
+            <div class="form-group"><label>Current Password</label><input type="password" id="pwd-current" required/></div>
+            <div class="form-group"><label>New Password</label><input type="password" id="pwd-new" required/></div>
+            <div class="form-group"><label>Confirm New Password</label><input type="password" id="pwd-confirm" required/></div>
+            <button type="submit" class="btn btn-primary">Update Password</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

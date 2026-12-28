@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard — LuxeStay{% endblock %}
+
+{% block body %}
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<div class="dashboard-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand"><span class="brand-icon">🏨</span><span class="brand-name">LuxeStay</span></div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Loading…</div>
+          <div class="user-role">Customer Account</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <div class="sidebar-nav-item active" onclick="showSection('overview',this)"><span class="nav-icon">🏠</span> Dashboard</div>
+      <div class="nav-section-title">Hotels</div>
+      <div class="sidebar-nav-item" onclick="showSection('all-hotels',this)"><span class="nav-icon">🏨</span> All Hotels</div>
+      <div class="sidebar-nav-item" onclick="showSection('search-hotels',this)"><span class="nav-icon">🔍</span> Search Hotels</div>
+      <div class="sidebar-nav-item" onclick="showSection('available-rooms',this)"><span class="nav-icon">🛏</span> Check Availability</div>
+      <div class="nav-section-title">Bookings</div>
+      <div class="sidebar-nav-item" onclick="showSection('book-room',this)"><span class="nav-icon">📅</span> Book a Room</div>
+      <div class="sidebar-nav-item" onclick="showSection('my-bookings',this)"><span class="nav-icon">📋</span> My Bookings</div>
+      <div class="sidebar-nav-item" onclick="showSection('cancel-booking',this)"><span class="nav-icon">❌</span> Cancel Booking</div>
+      <div class="nav-section-title">Account</div>
+      <div class="sidebar-nav-item" onclick="showSection('profile',this)"><span class="nav-icon">👤</span> My Profile</div>
+      <div class="sidebar-nav-item" onclick="showSection('update-profile',this)"><span class="nav-icon">✏️</span> Update Profile</div>
+      <div class="sidebar-nav-item" onclick="showSection('change-password',this)"><span class="nav-icon">🔒</span> Change Password</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-logout" onclick="doLogout()"><span>🚪</span> Logout</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="top-bar">
+      <button class="topbar-menu-btn" onclick="toggleSidebar()">☰</button>
+      <span class="top-bar-title" id="page-title">Customer Dashboard</span>
+      <div class="top-bar-right">
+        <span style="font-size:.85rem;color:var(--text-light)" id="topbar-name"></span>
+        <div class="user-avatar" id="topbar-avatar" style="width:36px;height:36px;font-size:.9rem">?</div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- OVERVIEW -->
+      <div class="dashboard-section active" id="section-overview">
+        <div class="stat-cards" id="overview-stats"></div>
+        <div class="grid-2">
+          <div class="panel"><h3 class="panel-title">Recent Bookings</h3><div id="recent-bookings"></div></div>
+          <div class="panel">
+            <h3 class="panel-title">Quick Actions</h3>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+              <button class="btn btn-primary"      onclick="showSection('book-room',null)">📅 Book a Room</button>
+              <button class="btn btn-outline-dark" onclick="showSection('all-hotels',null)">🏨 Browse Hotels</button>
+              <button class="btn btn-outline-dark" onclick="showSection('available-rooms',null)">🛏 Check Availability</button>
+              <button class="btn btn-outline-dark" onclick="showSection('my-bookings',null)">📋 My Bookings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL HOTELS -->
+      <div class="dashboard-section" id="section-all-hotels">
+        <div class="table-wrap">
+          <div class="table-header">
+            <h3>All Hotels</h3>
+            <div class="table-search"><span>🔍</span><input type="text" placeholder="Filter hotels…" oninput="filterTable('hotels-table',this.value)"/></div>
+          </div>
+          <div style="overflow-x:auto">
+          <table id="hotels-table">
+            <thead><tr><th>ID</th><th>Hotel Name</th><th>City</th><th>State</th><th>Contact</th><th>Email</th><th>Description</th></tr></thead>
+            <tbody id="hotels-tbody"><tr><td colspan="7" class="loading-cell">Loading…</td></tr></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEARCH HOTELS -->
+      <div class="dashboard-section" id="section-search-hotels">
+        <div class="panel">
+          <h3 class="panel-title">Search Hotels</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Search by</label>
+              <select id="search-by"><option value="name">Hotel Name</option><option value="city">City</option></select>
+            </div>
+            <div class="form-group">
+              <label>Search Term</label>
+              <input type="text" id="search-term" placeholder="Enter search text…"/>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="searchHotels()">Search</button>
+        </div>
+        <div class="table-wrap" id="search-results-wrap" style="display:none">
+          <div class="table-header"><h3 id="search-result-title">Results</h3></div>
+          <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>ID</th><th>Hotel Name</th><th>City</th><th>State</th><th>Contact</th><th>Description</th></tr></thead>
+            <tbody id="search-results-tbody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVAILABILITY -->
+      <div class="dashboard-section" id="section-available-rooms">
+        <div class="panel">
+          <h3 class="panel-title">Check Room Availability</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Select Hotel</label><select id="avail-hotel-id"></select></div>
+            <div></div>
+            <div class="form-group"><label>Check-in Date</label><input type="date" id="avail-checkin"/></div>
+            <div class="form-group"><label>Check-out Date</label><input type="date" id="avail-checkout"/></div>
+          </div>
+          <button class="btn btn-primary" onclick="checkAvailability()">Check Availability</button>
+        </div>
+        <div id="avail-results"></div>
+      </div>
+
+      <!-- BOOK A ROOM -->
+      <div class="dashboard-section" id="section-book-room">
+        <div class="panel">
+          <h3 class="panel-title">Book a Room</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Select Hotel</label><select id="book-hotel-id" onchange="loadRoomsForBooking()"></select></div>
+            <div></div>
+            <div class="form-group"><label>Check-in Date</label><input type="date" id="book-checkin" onchange="updateBookingSummary()"/></div>
+            <div class="form-group"><label>Check-out Date</label><input type="date" id="book-checkout" onchange="updateBookingSummary()"/></div>
+            <div class="form-group"><label>Select Room</label><select id="book-room-id" onchange="updateBookingSummary()"><option>— Select hotel first —</option></select></div>
+          </div>
+        </div>
+        <div class="panel" id="booking-summary-panel" style="display:none">
+          <h3 class="panel-title">Booking Summary</h3>
+          <div id="booking-summary-content"></div>
+          <button class="btn btn-primary" style="margin-top:16px" onclick="confirmBooking()">Confirm Booking</button>
+        </div>
+      </div>
+
+      <!-- MY BOOKINGS -->
+      <div class="dashboard-section" id="section-my-bookings">
+        <div class="table-wrap">
+          <div class="table-header">
+            <h3>My Bookings</h3>
+            <div class="table-search"><span>🔍</span><input type="text" placeholder="Filter…" oninput="filterTable('my-bookings-table',this.value)"/></div>
+          </div>
+          <div style="overflow-x:auto">
+          <table id="my-bookings-table">
+            <thead><tr><th>ID</th><th>Hotel</th><th>Room</th><th>Type</th><th>Check-in</th><th>Check-out</th><th>Nights</th><th>Amount</th><th>Status</th><th>Booked On</th></tr></thead>
+            <tbody id="my-bookings-tbody"><tr><td colspan="10" class="loading-cell">Loading…</td></tr></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CANCEL BOOKING -->
+      <div class="dashboard-section" id="section-cancel-booking">
+        <div class="panel">
+          <h3 class="panel-title">Cancel a Booking</h3>
+          <p style="color:var(--text-light);margin-bottom:16px;font-size:.9rem">Only future confirmed bookings can be cancelled.</p>
+          <div id="cancellable-list"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="dashboard-section" id="section-profile">
+        <div class="panel" style="max-width:520px"><h3 class="panel-title">My Profile</h3><div id="profile-info"></div></div>
+      </div>
+
+      <!-- UPDATE PROFILE -->
+      <div class="dashboard-section" id="section-update-profile">
+        <div class="panel" style="max-width:520px">
+          <h3 class="panel-title">Update Profile</h3>
+          <form onsubmit="saveProfile(event)">
+            <div class="form-group"><label>Full Name</label><input type="text" id="upd-name" required/></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="upd-phone" pattern="[0-9]{10}" required/></div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- CHANGE PASSWORD -->
+      <div class="dashboard-section" id="section-change-password">
+        <div class="panel" style="max-width:520px">
+          <h3 class="panel-title">Change Password</h3>
+          <form onsubmit="changePassword(event)">
+            <div class="form-group"><label>Current Password</label><input type="password" id="pwd-current" required/></div>
+            <div class="form-group"><label>New Password</label><input type="password" id="pwd-new" required/></div>
+            <div class="form-group"><label>Confirm New Password</label><input type="password" id="pwd-confirm" required/></div>
+            <button type="submit" class="btn btn-primary">Update Password</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+{% endblock %}
